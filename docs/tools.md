@@ -70,7 +70,9 @@ Read this BEFORE using the ads_library_* tools: what a concept family is, what t
 
 ## `ads_library_top`
 
-Top concept families (hook x body video pairs / static design families) for ONE brand or category — or WHOLE-MARKET with a growth sort (eu7, eu14, ads7, momentum) and no scope: "which templates grew this week" = {sort: "eu7"} or {sort: "ads7"}, never ask for a brand first. Default sort strong_candidate (calibrated 0-100); any dashboard sort; filters kind, lang, first-seen dates, q, min_ads, funnel_name / page_name / url_contains, topic / subtopic / format (a topic alone is a scope: "top concepts in tai chi" = {topic: "Tai chi"}; names in adspylab://topics; topics label families with 20+ ads as of 2026-09-30 — NEW concepts have none yet, catch them by category / brands + sort newest), lists; thresholds min_<key> / max_pos; offset. Returns per-family metrics, the family name / description / topic / subtopic / format, + the top creative. Row-level: costs per row.
+Top concept families (hook x body video pairs / static design families) for ONE brand or category — or WHOLE-MARKET with a growth sort (eu7, eu14, ads7, momentum) and no scope: "which templates grew this week" = {sort: "eu7"} or {sort: "ads7"}, never ask for a brand first. Default sort strong_candidate (calibrated 0-100); any dashboard sort; filters kind, lang, first-seen dates, q, min_ads, funnel_name / page_name / url_contains, topic / subtopic / format (a topic alone is a scope: "top concepts in tai chi" = {topic: "Tai chi"}; names in adspylab://topics; topics are assigned continuously, larger families first — a concept a few days old usually has none yet, catch NEW ones by category / brands + sort newest), lists; thresholds min_<key> / max_pos; offset. Returns per-family metrics, the family name / description / topic / subtopic / format, + the top creative. Row-level: costs per row.
+
+`include_mixed: true` also lists mixed-bag families — unrelated designs of many brands in one family, not one concept and not scored — each flagged `mixed_bag: true`. By default they are left out and the answer says so. Same rows-per-call cap, same price.
 
 ## `ads_library_concept`
 

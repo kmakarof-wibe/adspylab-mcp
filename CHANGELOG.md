@@ -1,5 +1,21 @@
 # Changelog
 
+## Server update — 2026-11-26
+
+No new package version; the hosted server changed.
+
+- Topic coverage is described as it is. Topics are not a 2026-09-30 snapshot: new creative families
+  are labelled every night when independent signals agree, families with 5+ ads every week. Most
+  families with 20+ ads have a topic, small recent ones often do not, and a family a few days old
+  usually has none yet. `family_name` comes only from the weekly pass, so `null` is normal.
+- `ads_library_top` takes `include_mixed: true` to list mixed-bag families too, each flagged
+  `mixed_bag: true`. The default still leaves them out, and the answer now says so.
+- `family_name` was missing for some families that have one; fixed.
+- `funnels_library_detail` on large saved funnels and `funnels_library_search` without filters
+  failed with an internal error; they answer now.
+- When the service is busy the call is retried for you; if it is still busy the error says to wait
+  2-3 seconds and repeat the same call. Nothing is charged.
+
 ## 1.2.0 — 2026-11-16
 
 Plan the spend: `account_balance` (free) returns the credits left, the renewal date, today's free

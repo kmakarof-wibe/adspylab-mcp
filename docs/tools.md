@@ -64,6 +64,14 @@ Read one saved funnel capture: ordered screens, questions, options, CTAs, visibl
 
 Ads Library Meaning search with the same metadata/date/metric filters applied before semantic candidate retrieval as the UI. Returns family representatives from at most 120 relevance candidates; metric sorts reorder that candidate set, not the entire library. Meta only, requires Ads Library access. Search sources are returned explicitly; never assume spoken transcripts are indexed. The answer carries scope_hint — the topics and brands the matching creatives belong to — so a phrase with no catalogue topic still yields a scope for ads_library_top.
 
+## `tiktok_library_search`
+
+TikTok Ads Library — the dashboard's TikTok Ads tab: creatives from the TikTok Commercial Content Library (ads shown in the EEA, UK and Switzerland). One row per creative file, or per concept family with group_by: "family" (video = the same body with the same hook; static = the same design). Filters as on the page: brands, advertisers (legal names), domains, categories, funnel_names, countries (ISO-2), ages, gender, url_contains (landing URL), q (words in the caption / names), media, from / to (first shown date), min_ads. Sort: ads (default), reach (largest single ad), reach_est (all ads together), newest, lastseen, alive (days running), countries, duration, variants; with families also hooks, bodyvars, visuals. Each row carries the caption, landing URL, advertiser, reach, dates, a preview image link and a dashboard link. Use tiktok_library_card {creative_id} for the texts, landing pages and individual ads of one creative. TikTok reach does not compare with Meta EU reach — read the note in the answer. Meaning search is Meta only. Costs 1 credit per row returned. Requires Ads Library access.
+
+## `tiktok_library_card`
+
+One TikTok creative in full — the card of the dashboard's TikTok Ads tab: the creative's numbers, the texts its ads run with (and how many ads use each), the landing pages they point to, the newest 20 ads with links to the TikTok library, countries and languages, weekly launches and its concept family. Pass creative_id from tiktok_library_search. Costs 1 credit. Requires Ads Library access.
+
 ## `ads_library_guide` · free
 
 Read this BEFORE using the ads_library_* tools: what a concept family is, what the Strong candidate score means, and the recipe for finding a competitor's (or a category's) top-performing creatives. Free — no quota used.

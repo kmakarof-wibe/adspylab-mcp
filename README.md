@@ -94,6 +94,11 @@ month-by-month pivot for any entity.
 — concept families, reuse, EU reach, rank movement, search by text or by meaning
 (`ads_library_meaning`).
 
+**TikTok creatives.** `tiktok_library_search` — TikTok creatives or concept families by brand,
+advertiser, domain, category, country and dates; `tiktok_library_card` — one creative with its texts,
+landing pages and newest ads. The source is the TikTok Commercial Content Library: ads shown in the
+EEA, UK and Switzerland, and its reach does not compare with Meta EU reach.
+
 **Funnels.** `funnels_library_search` and `funnels_library_detail` — saved walk-throughs of live
 quiz funnels: every screen, question and answer, pixels and payment provider, paywall plans and
 prices, re-walked over time.

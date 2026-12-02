@@ -1,5 +1,18 @@
 # Changelog
 
+## Server update — 2026-12-02
+
+No new package version; the hosted server changed.
+
+- TikTok creatives. `tiktok_library_search` lists creatives of the TikTok Ads Library — or concept
+  families with `group_by: "family"` — by brand, advertiser, domain, category, country, dates, media
+  and caption words, sorted by ads, reach, newest or days running. `tiktok_library_card` opens one
+  creative: its texts, landing pages, newest ads and family.
+- 1 credit per creative returned, like the Meta library.
+- The data is the TikTok Commercial Content Library: ads shown in the EEA, UK and Switzerland only.
+  TikTok reach does not compare with Meta EU reach; each answer carries the note.
+- Meaning search stays Meta only.
+
 ## Server update — 2026-11-26
 
 No new package version; the hosted server changed.

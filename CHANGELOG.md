@@ -4,6 +4,12 @@
 
 No new package version; the hosted server changed.
 
+- Google creatives. `google_library_search` lists the Google tab of the Ads Library — YouTube videos,
+  image banners and text snippets — one row per video body, per concept family
+  (`group_by: "family"`) or per file, sorted by ads, times shown, YouTube views or their growth.
+  `google_library_card` opens one creative: its ads with Transparency Center links, domains, the
+  spoken transcript and the YouTube view history. 1 credit per creative returned. Google publishes
+  no landing URL, only the domain.
 - TikTok creatives. `tiktok_library_search` lists creatives of the TikTok Ads Library — or concept
   families with `group_by: "family"` — by brand, advertiser, domain, category, country, dates, media
   and caption words, sorted by ads, reach, newest or days running. `tiktok_library_card` opens one

@@ -95,6 +95,11 @@ ads running and EU reach gained.
 — concept families, reuse, EU reach, rank movement, search by text or by meaning
 (`ads_library_meaning`).
 
+**Google creatives.** `google_library_search` — YouTube videos, image banners and text snippets from the
+Google Ads Transparency Center by brand, advertiser, domain, category and format; `google_library_card`
+— one creative with its ads, transcript and YouTube view history. Times shown is a range of
+impressions and YouTube views include organic views; neither compares with Meta EU reach.
+
 **TikTok creatives.** `tiktok_library_search` — TikTok creatives or concept families by brand,
 advertiser, domain, category, country and dates; `tiktok_library_card` — one creative with its texts,
 landing pages and newest ads. The source is the TikTok Commercial Content Library: ads shown in the

@@ -12,6 +12,10 @@ No new package version; the hosted server changed.
 - The data is the TikTok Commercial Content Library: ads shown in the EEA, UK and Switzerland only.
   TikTok reach does not compare with Meta EU reach; each answer carries the note.
 - Meaning search stays Meta only.
+- `period_stats` (open to every account since 2026-12-01): Monthly Stats by day, week or month for
+  Meta — new ads and visuals, ads running in the period and EU reach gained, per brand, category,
+  domain, page, funnel, language or company. EU reach gained is a sum over ads (delivery, not unique
+  people). History: launches from 2026-08-03, running ads from 2026-09-01, reach from 2026-10-01.
 
 ## Server update — 2026-11-26
 

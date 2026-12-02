@@ -88,7 +88,8 @@ each), `funnel_report`, `growth_report`.
 
 **Market and brands.** `market_rankings` — the six-month market table with sorting and minimums;
 `brand_profile` — a brand's pages, domains, funnels and languages by month; `monthly_stats` — the
-month-by-month pivot for any entity.
+month-by-month pivot for any entity; `period_stats` — the same table by day or week for Meta: new ads,
+ads running and EU reach gained.
 
 **Creatives.** `ads_library_search`, `ads_library_top`, `ads_library_concept`, `creative_shortlist`
 — concept families, reuse, EU reach, rank movement, search by text or by meaning

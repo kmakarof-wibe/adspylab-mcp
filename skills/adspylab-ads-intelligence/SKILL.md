@@ -29,6 +29,11 @@ state which subset was examined. Do not call a first page the whole database.
   over the displayed period; Last M is the last two complete months; Last 3M
   compares the latest three with the preceding three. Dates and selected
   source travel with the result. A current month, when requested, is partial.
+- `period_stats` (Meta; use it when your tool list has it) is the same table by
+  day, week or month: new ads and visuals, ads running in the period, and EU
+  reach gained. EU reach gained is a sum over ads — delivery, not unique
+  people — and a day of it is an estimate. Read `metric_note` and
+  `provisional_from` in the answer before comparing the last days.
 - `monthly_stats` accepts source, exact dates and list filters for dashboard
   parity. Older calls with only singular filters retain their legacy rolling
   window; use `market_rankings` for the Overview table.
@@ -52,6 +57,7 @@ state which subset was examined. Do not call a first page the whole database.
 |---|---|---|
 | Brand page / source-specific dynamics and drilldowns | `brand_profile {brand, source, breakdown: "domain"}` | Monthly activity, growth, top20 + Others, domain–funnel pairs, pages/language sets and brand-page link |
 | Overview table / compare six months / largest or fastest growing | `market_rankings {source, entity_type: "brand", sort_by: "mom", min_monthly_ads: 100}` | Total, each month, Last M %, Last 3M %, filtered and sorted before pagination; report the chosen minimum |
+| Week-by-week or day-by-day activity / how many ads are running / reach gained | `period_stats {entity_type: "brand", metric: "running_ads_avg", interval: "week", brands: [...]}` | One value per period per row, total, change vs the previous period; say which metric it is and that the last days are provisional |
 | Rank by a specific month | `market_rankings {source, entity_type: "domain", sort_by: "month", sort_month: "2026-08", date_start: "2026-03", date_end: "2026-08"}` | Exact selected period; choose dates from the user's request |
 | Check a LIST of names (are these brands / domains in the data?) | `research_filters {dimension: "brands", names: ["Calo", "FoodPilot"], sources: ["fb", "google"]}` | One call for up to 20 names: `found` (exact spelling + count) and `not_found` (near spellings). Never loop one name per call |
 | The same table for several brands (category, legal entity, domains of each) | `monthly_stats` / `market_rankings` `{per: "brand", brands: [...], entity_type: "category", top_n: 3}` | One table per brand in `groups`, missing ones in `not_found`; costs what the separate calls cost |

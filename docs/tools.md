@@ -76,6 +76,10 @@ Google Ads Library — the dashboard's Google tab: creatives from the Google Ads
 
 One Google creative in full — the card of the dashboard's Google tab: its numbers, the snippet text, the newest 20 ads with links to the Google Ads Transparency Center, the domains they lead to (with brand and category), weekly launches, re-uploads of the same video, the spoken transcript when there is one, the YouTube page (title, upload date, channel, views and their last 30 days) and its concept family. Pass asset_id from google_library_search. Costs 1 credit. Requires Ads Library access.
 
+## `google_library_family`
+
+One Google concept family in full — the family card of the dashboard's Google tab: totals (ads, files, times shown, dates, hook / body variations), its name and topic, the advertisers and domains behind it, the snippet texts, the newest 20 ads with Transparency Center links, weekly launches, and its creatives — one per distinct visual, most-run first, paged with top_n / offset. Pass family_id and, for a video family, family_hook_id, exactly as a google_library_search {group_by: "family"} row or the family block of google_library_card gives them (family_kind "image" = no hook id; a snippet family has a negative id). Costs 1 credit per creative returned. Requires Ads Library access.
+
 ## `tiktok_library_search`
 
 TikTok Ads Library — the dashboard's TikTok Ads tab: creatives from the TikTok Commercial Content Library (ads shown in the EEA, UK and Switzerland). One row per creative file, or per concept family with group_by: "family" (video = the same body with the same hook; static = the same design). Filters as on the page: brands, advertisers (legal names), domains, categories, funnel_names, countries (ISO-2), ages, gender, url_contains (landing URL), q (words in the caption / names), media, from / to (first shown date), min_ads. Sort: ads (default), reach (largest single ad), reach_est (all ads together), newest, lastseen, alive (days running), countries, duration, variants; with families also hooks, bodyvars, visuals. Each row carries the caption, landing URL, advertiser, reach, dates, a preview image link and a dashboard link. Use tiktok_library_card {creative_id} for the texts, landing pages and individual ads of one creative. TikTok reach does not compare with Meta EU reach — read the note in the answer. Meaning search is Meta only. Costs 1 credit per row returned. Requires Ads Library access.
@@ -83,6 +87,10 @@ TikTok Ads Library — the dashboard's TikTok Ads tab: creatives from the TikTok
 ## `tiktok_library_card`
 
 One TikTok creative in full — the card of the dashboard's TikTok Ads tab: the creative's numbers, the texts its ads run with (and how many ads use each), the landing pages they point to, the newest 20 ads with links to the TikTok library, countries and languages, weekly launches and its concept family. Pass creative_id from tiktok_library_search. Costs 1 credit. Requires Ads Library access.
+
+## `tiktok_library_family`
+
+One TikTok concept family in full — the family card of the dashboard's TikTok Ads tab: totals (ads, files, reach, dates, hook / body variations), its name and topic, the advertisers and landing domains behind it, the texts its ads run with, the newest 20 ads, weekly launches, and its creatives — one per distinct visual, most-run first, paged with top_n / offset. Pass family_id and, for a video family, family_hook_id, exactly as a tiktok_library_search {group_by: "family"} row or the family block of tiktok_library_card gives them. Costs 1 credit per creative returned. Requires Ads Library access.
 
 ## `ads_library_guide` · free
 

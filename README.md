@@ -98,12 +98,14 @@ ads running and EU reach gained.
 **Google creatives.** `google_library_search` — YouTube videos, image banners and text snippets from the
 Google Ads Transparency Center by brand, advertiser, domain, category and format; `google_library_card`
 — one creative with its ads, transcript and YouTube view history. Times shown is a range of
-impressions and YouTube views include organic views; neither compares with Meta EU reach.
+impressions and YouTube views include organic views; neither compares with Meta EU reach. `google_library_family`
+— one concept family with all its creatives.
 
 **TikTok creatives.** `tiktok_library_search` — TikTok creatives or concept families by brand,
 advertiser, domain, category, country and dates; `tiktok_library_card` — one creative with its texts,
 landing pages and newest ads. The source is the TikTok Commercial Content Library: ads shown in the
-EEA, UK and Switzerland, and its reach does not compare with Meta EU reach.
+EEA, UK and Switzerland, and its reach does not compare with Meta EU reach. `tiktok_library_family`
+— one concept family with all its creatives.
 
 **Funnels.** `funnels_library_search` and `funnels_library_detail` — saved walk-throughs of live
 quiz funnels: every screen, question and answer, pixels and payment provider, paywall plans and

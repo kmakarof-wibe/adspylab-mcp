@@ -4,6 +4,10 @@
 
 No new package version; the hosted server changed.
 
+- Family cards for Google and TikTok. `google_library_family` and `tiktok_library_family` open one
+  concept family: totals, advertisers, domains, texts, newest ads, weekly launches and its creatives
+  (one per distinct visual, paged). 1 credit per creative returned; a page past the end is free. All
+  three sources now have the same shape: a list, a creative card and a family card.
 - Google creatives. `google_library_search` lists the Google tab of the Ads Library — YouTube videos,
   image banners and text snippets — one row per video body, per concept family
   (`group_by: "family"`) or per file, sorted by ads, times shown, YouTube views or their growth.

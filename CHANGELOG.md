@@ -12,6 +12,9 @@ No new package version; the hosted server changed.
   shortlist, then subtopics or brands of the shortlist only. Counting: `top_n: 1` and `page.total`
   instead of paging a list.
 - The credit allowance is set by the plan; `account_balance` returns the figure.
+- A pinned topic unfolds into its landing domains. `monthly_stats {entity_type: "domain", topic:
+  "Tai chi"}` (or a pinned subtopic / format) lists the domains the topic's ads lead to, with ads by
+  launch month and growth. Same price: one credit per row per month shown.
 
 ## Server update — 2026-12-10
 

@@ -64,6 +64,8 @@ state which subset was examined. Do not call a first page the whole database.
 | Several concept families at once | `ads_library_concept {families: [{family_id, family_hook_id}, …]}` | Up to 20 families, 100 creatives in all; a long family is read on its own with `family_id` + `offset` |
 | How many credits are left / what will this research cost | `account_balance {}` | Free: credits left, renewal date, typical cost per tool (median / p90 credits, approximate tokens). Sum the medians of the planned calls |
 | Exact price of one call, or a hard cap on it | any paid tool with `max_credits: 0` (estimate) or `max_credits: N` (cap) | Above the cap the answer is withheld and nothing is charged: `status: "over_budget"`, `estimate.credits`. Limited per day — plan from `account_balance` first |
+| Which niches / topics are growing (market screening, a market map) | 1) `monthly_stats {entity_type: "topic", sort_by: "last3m", min_monthly_ads: 100, top_n: 30}` 2) choose a shortlist 3) `monthly_stats {entity_type: "subtopic" or "brand", topic: "<one shortlisted topic>"}` | Wide and shallow first, deep only on the shortlist. Every row carries `total`, `mom_pct`, `growth_3m_pct`; a row costs one credit per month shown, so never pull every level for every row |
+| How many creatives match (a count, not the rows) | the same `ads_library_top` / `ads_library_search` call with `top_n: 1` | Read `page.total`; one credit. Page with `offset` only when the user needs the rows themselves |
 | Resolve a category, brand or filter value | `research_filters {source, dimension: "brands", q: "calm"}` | Exact matching names and counts; Google filter discovery uses its own source |
 | Newly added brands, funnels or fan pages | `recent_updates {source, top_n: 20}` | Additions to this catalog in the last seven days, distinct from recently launched ads |
 | Find captured funnels | `funnels_library_search {brands: ["Calm"], sort_by: "ads"}` | Saved runs with stable run_id, capture dates and dashboard links; sort also supports newest/screens |
@@ -71,8 +73,8 @@ state which subset was examined. Do not call a first page the whole database.
 | Find a type of screen | `funnels_library_search {view: "screens", q: "money back", kind: "paywall"}` | Matching saved screens and the parent capture; search follows viewer relevance/order |
 | Everything on one competitor / "report on brand X" | `competitor_report {brand}` (or `{domain}`) | Report (see references/report-template.md) |
 | A category: who leads and what works for each | `category_report {category}` - exact name, defaults are right | Report; each brand profile already carries `top_funnels`, live creatives, strongest concept |
-| What to copy today / what works right now | `creative_shortlist {brand}` (7-day window); `competitor_report` if they also want structure | The rows with their `reason`, `dashboard_url`, `ad_library_url` |
-| Reproducible concepts / what to build a system on | `ads_library_top {brand, sort: "strong_candidate"}` | Families with `win_rate`, generation fields; check ownership (`matching_ads` vs `ads_total`) |
+| What to copy today / what works right now | `creative_shortlist {brand}` (7-day window); `ads_library_search {brand, sort: "strong_candidate"}` for live creatives ranked by their chance to be in scale; `competitor_report` if they also want structure | The rows with their `reason`, `dashboard_url`, `ad_library_url` |
+| Reproducible concepts / what to build a system on | `ads_library_top {brand, sort: "potential_winners"}` | Families with `win_rate`, generation fields; check ownership (`matching_ads` vs `ads_total`) |
 | What is new in the last N days | `ads_library_search {brand, from: <date>, sort: "newest"}`; add `sort: "momentum"` only if leaders matter | Waves by `first_seen`; leaders by `ads_7d` / `eu_reach_7d` |
 | Is family N alive or spent? | `ads_library_concept {family_id, family_hook_id}` | `alive_creatives`, `alive_share_of_ads`, `newest_alive_first_seen` - not "last_alive today" |
 | Who else runs the same creatives as X? Copying? | `shared_creatives {brand}` | Partners + the four explanations (stock, one owner, shared agency, copying) - never accuse |
@@ -111,13 +113,16 @@ Verdicts are yours: rows carry raw metrics (`first_seen`, `days_alive`,
 ## Metric rules (the mistakes this prevents)
 
 - Three metric families, never interchangeable: `strong_candidate` (0-100,
-  historical reproducibility of a family; blind to young families),
+  the chance a creative is in scale NOW; a family shows its best creative;
+  null = no live creative a week old; a probability on mid-size advertisers,
+  an order on very large ones; scale, not profit),
   `eu_reach_*` (actual reach gained; visible ONLY for EU-targeted ads - null
   means "not visible", not zero), `page_rank` / `rank_gain_*` (an ordinal
   position inside ONE advertiser page - never a proxy for reach or spend,
   never compared across advertisers).
-- "Works now" is a creative-level question (`creative_shortlist`, `eu7` /
-  `eu14`); "reproducible" is a family-level question (`strong_candidate`).
+- "Works now" is a creative-level question (`creative_shortlist`,
+  `strong_candidate`, `eu7` / `eu14`); "reproducible" is a family-level
+  question (`potential_winners` / `win_rate`).
 - Ownership: a family score belongs to the user's brand only when
   `matching_ads` is most of `ads_total`; `mixed_bag: true` is not one concept.
 - A page is not the table: say "top N" or walk with `page.next_offset` until
@@ -147,10 +152,13 @@ Verdicts are yours: rows carry raw metrics (`first_seen`, `days_alive`,
 
 ## Costs and etiquette
 
-- The team shares 50,000 data credits per monthly subscription period, renewing on the
+- The team shares one allowance of data credits per monthly subscription period (the plan sets
+  the figure; `account_balance` returns it), renewing on the
   owner's subscription anniversary (UTC). Use `usage.resets_at` for the exact next reset. One returned creative with metadata/statistics, one saved funnel screen,
   or one analytics object-month costs one credit. Metric columns are included.
   Duplicates inside an answer count once; separate requests count again.
+- `usage.spent_today` is the team's spend since 00:00 UTC. When an answer carries a top-level
+  `spend_notice`, tell the user that figure before the next paid call.
 - Read `usage` for actual credits charged and remaining. Old row multipliers
   no longer apply. If a result exceeds the balance, narrow the result count or
   period. Failed/empty calls and service helpers are free. Payments are disabled.

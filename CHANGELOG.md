@@ -1,5 +1,28 @@
 # Changelog
 
+## Server update — 2026-12-14
+
+No new package version; the hosted server changed.
+
+- Your day's spend is visible. Every paid answer carries `usage.spent_today` (the team's credits
+  since 00:00 UTC), `account_balance` shows it too, and the answer that takes the day past 25% or
+  50% of the period's allowance starts with a `spend_notice` sentence for the agent to relay.
+  Nothing is withheld.
+- Two recipes in the skill and the server guide. Market screening: one sorted topic table first, a
+  shortlist, then subtopics or brands of the shortlist only. Counting: `top_n: 1` and `page.total`
+  instead of paging a list.
+- The credit allowance is set by the plan; `account_balance` returns the figure.
+
+## Server update — 2026-12-10
+
+No new package version; the hosted server changed.
+
+- Strong candidate now means "in scale now", and creatives have it too. `strong_candidate` is the
+  chance, 0-100, that a creative is in scale right now; a concept family shows its best creative.
+  It is null for a creative with no live ad or first launched under a week ago.
+  `ads_library_search` and `ads_library_concept` take sort `strong_candidate` and
+  `min_strong_candidate`. For historical reproducibility read `potential_winners` / `win_rate`.
+
 ## Server update — 2026-12-02
 
 No new package version; the hosted server changed.
